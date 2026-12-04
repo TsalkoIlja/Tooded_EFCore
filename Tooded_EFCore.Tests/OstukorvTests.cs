@@ -36,7 +36,7 @@ namespace Tooded_EFCore.Tests
         public void Lisa_UusToode_LisabUheRea()
         {
             // Arrange
-            // Корзина очищена в конструкторе
+            // Ostukorv tühjendatakse konstruktoris
 
             // Act
             Ostukorv.Lisa(piim, 2);

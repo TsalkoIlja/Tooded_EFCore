@@ -741,6 +741,16 @@ namespace Tooded_EFCore
                 return;
             }
 
+            // Enne arve saatmist peab ost olema kinnitatud.
+            if (Ostukorv.Ridad.Count > 0)
+            {
+                MessageBox.Show(
+                    "Kinnita enne ost nupuga „Kinnita ost“. " +
+                    "Seejärel saad arve e-postiga saata.",
+                    "Ost on kinnitamata");
+
+                return;
+            }
             string saaja =
                 Microsoft.VisualBasic.Interaction.InputBox(
                     "Sisesta saaja e-mail:",

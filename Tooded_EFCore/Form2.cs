@@ -209,12 +209,10 @@ namespace Tooded_EFCore
 
         private void btnLisa_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtNimetus.Text) ||
-                !int.TryParse(txtKogus.Text, out int kogus) ||
-                kogus < 0 ||
-                !float.TryParse(txtHind.Text, out float hind) ||
-                hind < 0 ||
-                comboKategooria.SelectedValue is not int kategooriaId)
+            if (!ToodeValidaator.OnKorrektneNimi(txtNimetus.Text) ||
+            !ToodeValidaator.LoeKogus(txtKogus.Text, out int kogus) ||
+            !ToodeValidaator.LoeHind(txtHind.Text, out decimal hind) ||
+            comboKategooria.SelectedValue is not int kategooriaId)
             {
                 MessageBox.Show(
                     "Kontrolli toote andmeid ja kategooriat!");
@@ -241,7 +239,7 @@ namespace Tooded_EFCore
             {
                 Toodenimetus = txtNimetus.Text,
                 Kogus = kogus,
-                Hind = hind,
+                Hind = (float)hind,
                 KategooriaId = kategooriaId,
                 Pilt = pildiNimi ?? ""
             };
@@ -273,12 +271,10 @@ namespace Tooded_EFCore
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtNimetus.Text) ||
-                !int.TryParse(txtKogus.Text, out int kogus) ||
-                kogus < 0 ||
-                !float.TryParse(txtHind.Text, out float hind) ||
-                hind < 0 ||
-                comboKategooria.SelectedValue is not int kategooriaId)
+            if (!ToodeValidaator.OnKorrektneNimi(txtNimetus.Text) ||
+            !ToodeValidaator.LoeKogus(txtKogus.Text, out int kogus) ||
+            !ToodeValidaator.LoeHind(txtHind.Text, out decimal hind) ||
+            comboKategooria.SelectedValue is not int kategooriaId)
             {
                 MessageBox.Show("Kontrolli toote andmeid!");
                 return;
@@ -286,7 +282,7 @@ namespace Tooded_EFCore
 
             toode.Toodenimetus = txtNimetus.Text;
             toode.Kogus = kogus;
-            toode.Hind = hind;
+            toode.Hind = (float)hind;
             toode.KategooriaId = kategooriaId;
 
             if (!string.IsNullOrEmpty(valitudPilt))

@@ -149,12 +149,10 @@ namespace Tooded_EFCore
             {
                 using var db = new ToodedContext();
 
-                var kasutaja = db.Kasutajad
-                    .FirstOrDefault(k => k.Email == email);
+                var kasutaja = new KasutajaTeenus(db)
+                .LogiSisse(email, parool);
 
-                if (kasutaja == null ||
-                    !PasswordHelper.Verify(
-                        parool, kasutaja.ParoolHash))
+                if (kasutaja == null)
                 {
                     lblVeateade.Text =
                         "Vale e-mail või parool!";

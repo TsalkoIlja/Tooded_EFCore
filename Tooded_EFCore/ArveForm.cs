@@ -769,50 +769,17 @@ namespace Tooded_EFCore
 
             try
             {
-                using MailMessage mail = new MailMessage();
+                string? viga = new ArveTeenus(new GmailSaatja())
+                .SaadaArve(saaja, viimanePdf);
 
-
-                mail.From = new MailAddress(gmail);
-                mail.To.Add(saaja);
-
-                // Arve number PDF-faili nimest
-                string arveNumber =
-                    Path.GetFileNameWithoutExtension(viimanePdf);
-
-                // Viisakas e-kirja pealkiri
-                mail.Subject = $"Tooded App - {arveNumber}";
-
-                // Viisakas e-kirja sisu
-                mail.Body =
-                    "Tere!\n\n" +
-                    "Täname Teid, et kasutate Tooded Appi!\n\n" +
-                    "Saadame Teile arve PDF-failina. " +
-                    "Arve leiate selle kirja manusest.\n\n" +
-                    "Lugupidamisega\n" +
-                    "Tooded App meeskond";
-
-                // Eesti tähtede korrektne kuvamine
-                mail.SubjectEncoding = System.Text.Encoding.UTF8;
-                mail.BodyEncoding = System.Text.Encoding.UTF8;
-
-
-                mail.Attachments.Add(
-                    new Attachment(viimanePdf));
-
-                using SmtpClient smtp =
-                    new SmtpClient("smtp.gmail.com", 587);
-
-                smtp.Credentials = new NetworkCredential(
-                    gmail,
-                    parool.Replace(" ", "")
-                );
-
-                smtp.EnableSsl = true;
-                smtp.Timeout = 15000;
-
-                smtp.Send(mail);
+                if (viga != null)
+                {
+                    MessageBox.Show(viga);
+                    return;
+                }
 
                 MessageBox.Show("Arve on saadetud!");
+                NaitaKorvi();
             }
             catch (Exception ex)
             {

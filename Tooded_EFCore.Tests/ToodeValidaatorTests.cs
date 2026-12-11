@@ -69,4 +69,30 @@ public class ToodeValidaatorTests
         Assert.Equal(
             oodatud, ToodeValidaator.OnKorrektneNimi(nimi));
     }
+    [Fact]
+    public void LoeKogus_NullSisend_TagastabFalse()
+    {
+        // Ettevalmistus
+        string? tekst = null;
+
+        // Tegevus
+        bool tulemus = ToodeValidaator.LoeKogus(
+            tekst, out _);
+
+        // Kontroll
+        Assert.False(tulemus);
+    }
+    [Fact]
+    public void LoeKogus_UleIntPiiri_TagastabFalse()
+    {
+        // Ettevalmistus: väärtus ületab int-tüübi ülempiiri.
+        string tekst = "2147483648";
+
+        // Tegevus
+        bool tulemus = ToodeValidaator.LoeKogus(
+            tekst, out _);
+
+        // Kontroll
+        Assert.False(tulemus);
+    }
 }

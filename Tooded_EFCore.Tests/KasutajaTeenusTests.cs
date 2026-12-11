@@ -63,4 +63,16 @@ public class KasutajaTeenusTests : AndmebaasiTest
         Assert.NotNull(kasutaja);
         Assert.Equal("test@pood.ee", kasutaja.Email);
     }
+    [Fact]
+    public void LogiSisse_TuhiParool_TagastabNull()
+    {
+        // Ettevalmistus: testkasutaja on loodud konstruktoris.
+        string email = "test@pood.ee";
+
+        // Tegevus
+        var kasutaja = _teenus.LogiSisse(email, "");
+
+        // Kontroll
+        Assert.Null(kasutaja);
+    }
 }
